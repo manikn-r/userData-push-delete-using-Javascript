@@ -1,0 +1,117 @@
+
+<style>
+    .submit {
+        width: 100%;
+        padding: 5px;
+        background: lightgreen;
+    }
+
+    table,
+    th,
+    td {
+        border: 1px solid black;
+    }
+
+    table {
+        border-spacing: 10px;
+        margin: auto;
+    }
+
+    td,
+    th {
+        padding: 5px;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    input,
+    button {
+        border: none;
+        outline: none;
+    }
+
+    .delete-btn {
+        padding: 5px;
+        color: #FFF;
+        background: red;
+    }
+
+    .form-container {
+        margin-top: 8%;
+    }
+</style>
+<div class="form-container">
+    <form>
+        <table>
+            <tr>
+                <td>Name</td>
+                <td><input type="text" id="nameValue"></td>
+            </tr>
+            <tr>
+                <td>Age</td>
+                <td><input type="number" id="ageValue"></td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td><input type="radio" name="gender" value="M"><label for="M">M</label>
+                    <input type="radio" name="gender" value="F"><label for="F">F</label>
+                </td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><input type="email" id="emailValue"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><button class="submit">Submit</button></td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+<div class="result-table">
+    <form>
+        <table class="details-table">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </table>
+    </form>
+</div>
+
+<script>
+    let submitBtnClick = document.querySelector('.submit');
+    const form = document.querySelector('form');
+    const table = document.querySelector('.details-table');
+
+    //     submitBtnClick.addEventListener('click',function(){
+    // console.log(name.value);
+    // console.log(age.value);
+    // console.log(gender.value);
+
+    //     })
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // 👈 This stops the refresh!
+        let name = document.getElementById('nameValue')
+        let age = document.getElementById('ageValue')
+        let gender = document.querySelector('input[name="gender"]:checked');
+        let email = document.getElementById('emailValue')
+        let dom = document.createElement('tr');
+        dom.innerHTML = "<td>" + name.value + "</td><td>" + age.value + "</td><td>" + gender.value + "</td><td>" + email.value + "</td><td><button class='delete-btn' onclick='deleteRow(event)'>Delete</button></td>";
+        table.append(dom);
+
+    });
+
+    function deleteRow(event) {
+
+        console.log(event);
+        event.target.closest('tr').remove();
+
+    }
+</script>
